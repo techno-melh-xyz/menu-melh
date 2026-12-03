@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portail des applications pédagogiques de la MELH des Loges.">
+  <title>Applications pour l’enseignement à la MELH des Loges</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="menus.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#presentation">Aller à la présentation</a>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="identity" href="index.html" aria-label="Accueil du portail">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect x="5" y="5" width="13" height="13" rx="3"/><rect x="22" y="5" width="13" height="13" rx="3"/><rect x="5" y="22" width="13" height="13" rx="3"/><rect x="22" y="22" width="13" height="13" rx="3"/></svg></span>
+        <span><span class="eyebrow">MELH DES LOGES · PORTAIL PÉDAGOGIQUE</span><h1>Applications pour l’enseignement à la MELH des Loges</h1></span>
+      </a>
+    </div>
+  </header>
+  <div class="nav-band">
+    <div class="container nav-inner">
+      <nav aria-label="Navigation principale" id="navigation"></nav>
+      <button class="home-button" type="button" id="home" title="Revenir à la présentation d’accueil"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 10 9-7 9 7v10H15v-7H9v7H3z"/></svg><span>Accueil</span></button>
+    </div>
+  </div>
+  <main class="container main" id="presentation" tabindex="-1">
+    <div class="context-bar"><span id="breadcrumb">Accueil</span><span class="context-hint">Survolez un menu pour découvrir les applications.</span></div>
+    <section class="presentation-shell" aria-label="Présentation de la rubrique">
+      <iframe id="preview" src="presentations/accueil.html" title="Présentation : Accueil"></iframe>
+    </section>
+    <div class="bottom-note"><span class="status-dot"></span> Portail des ressources pédagogiques <span class="separator">·</span> Les applications s’ouvrent dans un nouvel onglet.</div>
+  </main>
+  <footer class="container footer"><span>Maison d’éducation des Loges</span><span>Applications pour l’enseignement</span></footer>
+  <noscript><div class="container"><p>Activez JavaScript pour afficher les menus. Accès direct : <a href="https://flashcards.techno-melh.xyz/">Cartes mémoire</a> · <a href="https://vectorisation.techno-melh.xyz/">Vectorisation images</a> · <a href="https://techno-melh-xyz.github.io/photophore/">Photophores</a> · <a href="https://modelisation-3d.techno-melh.fr/">Modélisation 3D</a>.</p></div></noscript>
+</body>
+</html>

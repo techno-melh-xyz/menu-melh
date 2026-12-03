@@ -1,0 +1,18 @@
+/* Catalogue des menus : ajoutez autant de niveaux que nécessaire.
+   Chaque entrée possède un titre, une page HTML de présentation et,
+   au choix, une URL externe ou un tableau d'enfants « children ».
+   Les identifiants doivent être uniques. */
+window.PORTAIL_MENUS = [
+  { id: 'langues', title: 'Langues', icon: 'languages', page: 'presentations/langues.html', children: [
+    { id: 'cartes-memoire', title: 'Cartes mémoire', icon: 'cards', page: 'presentations/cartes-memoire.html', url: 'https://flashcards.techno-melh.xyz/' }
+  ]},
+  { id: 'technologie', title: 'Technologie et sciences', icon: 'science', page: 'presentations/technologie.html', children: [
+    { id: 'vectorisation', title: 'Vectorisation images', icon: 'vector', page: 'presentations/vectorisation.html', url: 'https://vectorisation.techno-melh.xyz/' },
+    { id: 'fablab', title: 'Créations Fablab', icon: 'tools', page: 'presentations/fablab.html', children: [
+      { id: 'photophores', title: 'Photophores', icon: 'lantern', page: 'presentations/photophores.html', url: 'https://techno-melh-xyz.github.io/photophore/' }
+    ]},
+    { id: 'modelisation', title: 'Modélisation 3D', icon: 'cube', page: 'presentations/modelisation.html', url: 'https://modelisation-3d.techno-melh.fr/' }
+  ]},
+  { id: 'eleves', title: 'Élèves', icon: 'students', page: 'presentations/eleves.html', children: [] },
+  { id: 'divers', title: 'Divers', icon: 'grid', page: 'presentations/divers.html', children: [] }
+];
