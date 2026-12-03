@@ -1,5 +1,7 @@
 'use strict';
 const icons = {
+ palette:'<path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 1.4-3.4 1.5 1.5 0 0 1 1.1-2.6h2a3 3 0 0 0 3-3c0-5-4-9-9-9Z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="11" cy="6.8" r=".8"/><circle cx="16" cy="8" r=".8"/><circle cx="7.5" cy="15" r=".8"/>',
+ pixels:'<rect x="3" y="3" width="5" height="5"/><rect x="9.5" y="3" width="5" height="5" fill="currentColor"/><rect x="16" y="3" width="5" height="5"/><rect x="3" y="9.5" width="5" height="5" fill="currentColor"/><rect x="9.5" y="9.5" width="5" height="5"/><rect x="16" y="9.5" width="5" height="5" fill="currentColor"/><rect x="3" y="16" width="5" height="5"/><rect x="9.5" y="16" width="5" height="5" fill="currentColor"/><rect x="16" y="16" width="5" height="5"/>',
  languages:'<path d="M3 5h12M9 3v2m4 0c-1 6-4 9-9 12m2-8c2 4 5 6 8 8m1 4 4-10 4 10m-7-3h6"/>',
  science:'<path d="M9 3h6m-5 0v7L4 20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1l-6-10V3M7 16h10"/>',
  students:'<path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6m4-2v8"/>',

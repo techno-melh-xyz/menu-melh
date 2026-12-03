@@ -13,6 +13,10 @@ window.PORTAIL_MENUS = [
     ]},
     { id: 'modelisation', title: 'Modélisation 3D', icon: 'cube', page: 'presentations/modelisation.html', url: 'https://modelisation-3d.techno-melh.fr/' }
   ]},
+  { id: 'arts', title: 'Arts', icon: 'palette', page: 'presentations/arts.html', children: [
+    // Ajouter ici la propriété url lorsque l’adresse de Pixel art sera connue.
+    { id: 'pixel-art', title: 'Pixel art', icon: 'pixels', page: 'presentations/pixel-art.html' }
+  ]},
   { id: 'eleves', title: 'Élèves', icon: 'students', page: 'presentations/eleves.html', children: [] },
   { id: 'divers', title: 'Divers', icon: 'grid', page: 'presentations/divers.html', children: [] }
 ];
