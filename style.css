@@ -21,7 +21,7 @@
 /* Taille des titres de présentation et de la première phrase d’accueil.
    Modifier uniquement cette valeur pour agrandir ou réduire ces textes. */
 :root {
-  --taille-titre-presentation: 16px;
+  --taille-titre-presentation: 14px;
 }
 #preview .page h1,
 #preview .page h2,
