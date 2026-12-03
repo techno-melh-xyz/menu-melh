@@ -7,3 +7,10 @@
 .presentation-shell{min-height:0;border-radius:16px;box-shadow:0 6px 24px #1a36550b}
 .presentation-shell iframe{height:250px}
 @media(max-width:650px){.main{padding-top:16px;padding-bottom:16px}.presentation-shell{min-height:0;border-radius:12px}.presentation-shell iframe{height:270px}}
+
+/* Présentations affichées directement dans la page, sans iframe. */
+.presentation-shell{min-height:0;border:1px solid #dce5ef;background:#fff;overflow:hidden;border-radius:14px;box-shadow:0 6px 24px #1a36550b}
+#preview .page{min-height:180px;padding:38px clamp(24px,4.5vw,58px);border-left:5px solid #245ba6;background:linear-gradient(110deg,#f1f6fd 0%,#fff 80%);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px}
+#preview .page h1,#preview .page h2,#preview .page .intro{margin:0;color:#172b44;font-size:clamp(20px,2.1vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.4px;overflow-wrap:anywhere}
+#preview .page .instruction{margin:0;color:#526984;font-size:clamp(15px,1.3vw,17px);line-height:1.65}
+@media(max-width:650px){#preview .page{padding:26px 20px;min-height:0;gap:12px}.presentation-shell{min-height:0}}

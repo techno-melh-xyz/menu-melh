@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Portail des applications pédagogiques de la MELH des Loges.">
   <title>Applications pour l’enseignement à la MELH des Loges</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="menus.js" defer></script>
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261203-3">
+  <script src="menus.js?v=20261203-3" defer></script>
+  <script src="app.js?v=20261203-3" defer></script>
 </head>
 <body>
   <a class="skip" href="#presentation">Aller à la présentation</a>
@@ -28,7 +28,12 @@
   <main class="container main" id="presentation" tabindex="-1">
     <span id="breadcrumb" hidden>Accueil</span>
     <section class="presentation-shell" aria-label="Présentation de la rubrique">
-      <iframe id="preview" src="presentations/accueil.html" title="Présentation : Accueil"></iframe>
+      <div id="preview" aria-live="polite" aria-atomic="true">
+        <div class="page" data-presentation="accueil">
+          <p class="intro">Retrouvez au même endroit les applications numériques destinées à l’enseignement.</p>
+          <p class="instruction">Survolez les menus pour afficher une présentation, puis cliquez sur une application pour l’ouvrir.</p>
+        </div>
+      </div>
     </section>
   </main>
   <noscript><div class="container"><p>Activez JavaScript pour afficher les menus. Accès direct : <a href="https://flashcards.techno-melh.xyz/">Cartes mémoire</a> · <a href="https://vectorisation.techno-melh.xyz/">Vectorisation images</a> · <a href="https://techno-melh-xyz.github.io/photophore/">Photophores</a> · <a href="https://modelisation-3d.techno-melh.fr/">Modélisation 3D</a>.</p></div></noscript>

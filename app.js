@@ -13,20 +13,52 @@ const icons = {
 const svg = key => `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[key] || icons.grid}</svg>`;
 const chevron = (type) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${type==='down'?'m6 9 6 6 6-6':type==='external'?'M7 17 17 7M7 7h10v10':'m9 6 6 6-6 6'}"/></svg>`;
 const nav = document.getElementById('navigation');
-const frame = document.getElementById('preview');
+const preview = document.getElementById('preview');
 const crumb = document.getElementById('breadcrumb');
 const root = document.createElement('ul'); root.className='menu-root'; nav.append(root);
 const byId = new Map();
 const hover = matchMedia('(hover: hover) and (pointer: fine)');
-let selected = null;
+let selected = 'accueil';
+let pending;
+const homeItem = {id:'accueil',title:'Accueil',page:'presentations/accueil.html'};
+const instruction = 'Survolez les menus pour afficher une présentation, puis cliquez sur une application pour l’ouvrir.';
+const intro = 'Retrouvez au même endroit les applications numériques destinées à l’enseignement.';
+// La présentation intégrée s’affiche immédiatement, même sans fichier externe.
+function fallback(item) {
+  const page = document.createElement('div');
+  page.className = 'page'; page.dataset.presentation = item.id;
+  const heading = document.createElement(item.id === 'accueil' ? 'p' : 'h2');
+  if(item.id === 'accueil') heading.className = 'intro';
+  heading.textContent = item.id === 'accueil' ? intro : item.title;
+  const text = document.createElement('p'); text.className = 'instruction'; text.textContent = instruction;
+  page.append(heading,text); preview.replaceChildren(page);
+}
+async function loadPresentation(item) {
+  pending?.abort();
+  fallback(item);
+  if(!item.page || location.protocol === 'file:') return;
+  const controller = new AbortController(); pending = controller;
+  try {
+    const url = new URL(item.page, document.baseURI);
+    if(url.origin !== location.origin) return;
+    url.searchParams.set('v','20261203-3');
+    const response = await fetch(url,{signal:controller.signal,cache:'no-store'});
+    if(!response.ok) return;
+    const doc = new DOMParser().parseFromString(await response.text(),'text/html');
+    const page = doc.querySelector('.page');
+    // Ignore une ancienne version ou une page d’erreur retournée par l’hébergeur.
+    if(controller.signal.aborted || selected !== item.id || page?.dataset.presentation !== item.id) return;
+    preview.replaceChildren(document.importNode(page,true));
+  } catch { /* Conserve la présentation intégrée. */ }
+}
+
 function present(item, path, trigger) {
   if(selected===item.id) return;
   selected=item.id;
   nav.querySelectorAll('.current').forEach(el=>el.classList.remove('current'));
   if(trigger) trigger.classList.add('current');
   crumb.textContent=path.join('  /  ');
-  frame.title='Présentation : '+item.title;
-  frame.src=item.page;
+  loadPresentation(item);
 }
 function close(li){li.classList.remove('open');li.querySelectorAll('.open').forEach(el=>el.classList.remove('open'));li.querySelectorAll('[aria-expanded]').forEach(el=>el.setAttribute('aria-expanded','false'));}
 function closeAll(){[...root.children].forEach(close);}
@@ -70,9 +102,5 @@ build(window.PORTAIL_MENUS,root);
 document.addEventListener('pointerdown',e=>{if(!nav.contains(e.target))closeAll();});
 nav.addEventListener('focusout',e=>{if(e.relatedTarget&&!nav.contains(e.relatedTarget))closeAll();});
 document.getElementById('home').addEventListener('click',()=>{closeAll();present({id:'accueil',title:'Accueil',page:'presentations/accueil.html'},['Accueil']);});
-// Les cartes des pages de présentation peuvent ouvrir une autre rubrique du portail.
-window.addEventListener('message',e=>{if(e.source!==frame.contentWindow)return;if(e.data?.type==='portail:navigate'&&byId.has(e.data.id)){const {item,path,trigger}=byId.get(e.data.id);closeAll();present(item,path,trigger);}});
-function resizeFrame(){try{const doc=frame.contentDocument;if(doc?.body){const content=doc.querySelector('.page');if(content)frame.style.height=Math.max(230,Math.ceil(content.getBoundingClientRect().height+2))+'px';}}catch{/* En ouverture locale, certains navigateurs bloquent l'accès à l'iframe. */}}
-let observer;
-frame.addEventListener('load',()=>{observer?.disconnect();resizeFrame();try{const content=frame.contentDocument?.querySelector('.page');if(content){observer=new ResizeObserver(resizeFrame);observer.observe(content);}}catch{}});
-window.addEventListener('resize',resizeFrame);
+// Charge aussi le fichier d’accueil s’il est disponible.
+loadPresentation(homeItem);
