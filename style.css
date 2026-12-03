@@ -14,3 +14,13 @@
 #preview .page h1,#preview .page h2,#preview .page .intro{margin:0;color:#172b44;font-size:clamp(20px,2.1vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.4px;overflow-wrap:anywhere}
 #preview .page .instruction{margin:0;color:#526984;font-size:clamp(15px,1.3vw,17px);line-height:1.65}
 @media(max-width:650px){#preview .page{padding:26px 20px;min-height:0;gap:12px}.presentation-shell{min-height:0}}
+
+/* Version 4 : accueil à gauche, titres secondaires et espace réservé aux menus. */
+.nav-inner{justify-content:flex-start;gap:12px}
+.home-button{margin-top:0}
+#preview .page h1,#preview .page h2,#preview .page .intro{font-size:clamp(17px,1.65vw,24px);line-height:1.4;letter-spacing:-.25px}
+/* Les menus flottants actuels comportent au maximum trois entrées.
+   Réserver leur hauteur évite tout recouvrement et garde le contenu stable. */
+@media(min-width:651px){.main{padding-top:180px}}
+/* Sur petit écran, les menus se déploient déjà dans le flux normal. */
+@media(max-width:650px){.home-button{margin:0 0 7px}.main{padding-top:24px}}
