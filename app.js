@@ -72,7 +72,7 @@ nav.addEventListener('focusout',e=>{if(e.relatedTarget&&!nav.contains(e.relatedT
 document.getElementById('home').addEventListener('click',()=>{closeAll();present({id:'accueil',title:'Accueil',page:'presentations/accueil.html'},['Accueil']);});
 // Les cartes des pages de présentation peuvent ouvrir une autre rubrique du portail.
 window.addEventListener('message',e=>{if(e.source!==frame.contentWindow)return;if(e.data?.type==='portail:navigate'&&byId.has(e.data.id)){const {item,path,trigger}=byId.get(e.data.id);closeAll();present(item,path,trigger);}});
-function resizeFrame(){try{const doc=frame.contentDocument;if(doc?.body){const content=doc.querySelector('.page');if(content)frame.style.height=Math.max(420,Math.ceil(content.getBoundingClientRect().height+2))+'px';}}catch{/* En ouverture locale, certains navigateurs bloquent l'accès à l'iframe. */}}
+function resizeFrame(){try{const doc=frame.contentDocument;if(doc?.body){const content=doc.querySelector('.page');if(content)frame.style.height=Math.max(230,Math.ceil(content.getBoundingClientRect().height+2))+'px';}}catch{/* En ouverture locale, certains navigateurs bloquent l'accès à l'iframe. */}}
 let observer;
 frame.addEventListener('load',()=>{observer?.disconnect();resizeFrame();try{const content=frame.contentDocument?.querySelector('.page');if(content){observer=new ResizeObserver(resizeFrame);observer.observe(content);}}catch{}});
 window.addEventListener('resize',resizeFrame);
