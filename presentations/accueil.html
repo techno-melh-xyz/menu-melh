@@ -1,2 +1,15 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bienvenue sur le portail des applications</title><link rel="stylesheet" href="presentation.css"></head><body><main class="page"><div class="hero"><div><p class="kicker">Portail pédagogique</p><h2>Bienvenue sur le portail des applications</h2><p class="lead">Retrouvez au même endroit les applications numériques destinées à l’enseignement. Survolez les menus pour afficher une présentation, puis cliquez sur une application pour l’ouvrir.</p></div><div class="art" aria-hidden="true"><svg viewBox="0 0 340 240" xmlns="http://www.w3.org/2000/svg"><rect x="55" y="39" width="230" height="155" rx="13" fill="white" stroke="#9db9dd" stroke-width="2"/><path d="M55 65h230" stroke="#9db9dd" stroke-width="2"/><circle cx="68" cy="52" r="3" fill="#78a0d4"/><circle cx="79" cy="52" r="3" fill="#78a0d4"/><circle cx="90" cy="52" r="3" fill="#78a0d4"/><rect x="71" y="79" width="198" height="20" rx="5" fill="#dbe8fa"/><g fill="#f0f5fc" stroke="#b6cce9"><rect x="71" y="113" width="91" height="65" rx="6"/><rect x="178" y="113" width="91" height="65" rx="6"/></g><path d="M91 134h48m-48 12h35m70-12h48m-48 12h35" stroke="#6e9bd2" stroke-width="4" stroke-linecap="round"/></svg></div></div><h3 class="section-title">Explorer les rubriques</h3><div class="cards"><button class="card" type="button" data-route="langues"><strong>Langues</strong><span>Cartes mémoire et outils de mémorisation.</span></button><button class="card" type="button" data-route="technologie"><strong>Technologie et sciences</strong><span>Conception, fabrication et outils numériques.</span></button><button class="card" type="button" data-route="eleves"><strong>Élèves</strong><span>Ressources destinées aux élèves.</span></button><button class="card" type="button" data-route="divers"><strong>Divers</strong><span>Autres applications pédagogiques.</span></button></div></main><script>document.querySelectorAll('[data-route]').forEach(button=>button.addEventListener('click',()=>{if(parent!==window)parent.postMessage({type:'portail:navigate',id:button.dataset.route},'*');else location.href=button.dataset.route+'.html';}));</script></body></html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accueil</title>
+  <link rel="stylesheet" href="presentation.css?v=20261203-3">
+</head>
+<body>
+  <main class="page" data-presentation="accueil">
+    <p class="intro">Retrouvez au même endroit les applications numériques destinées à l’enseignement.</p>
+    <p class="instruction">Survolez les menus pour afficher une présentation, puis cliquez sur une application pour l’ouvrir.</p>
+  </main>
+</body>
+</html>
