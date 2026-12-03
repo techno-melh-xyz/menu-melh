@@ -18,7 +18,18 @@
 /* Version 4 : accueil à gauche, titres secondaires et espace réservé aux menus. */
 .nav-inner{justify-content:flex-start;gap:12px}
 .home-button{margin-top:0}
-#preview .page h1,#preview .page h2,#preview .page .intro{font-size:clamp(17px,1.65vw,24px);line-height:1.4;letter-spacing:-.25px}
+/* Taille des titres de présentation et de la première phrase d’accueil.
+   Modifier uniquement cette valeur pour agrandir ou réduire ces textes. */
+:root {
+  --taille-titre-presentation: 18px;
+}
+#preview .page h1,
+#preview .page h2,
+#preview .page .intro {
+  font-size: var(--taille-titre-presentation);
+  line-height: 1.4;
+  letter-spacing: -.25px;
+}
 /* Les menus flottants actuels comportent au maximum trois entrées.
    Réserver leur hauteur évite tout recouvrement et garde le contenu stable. */
 @media(min-width:651px){.main{padding-top:180px}}
