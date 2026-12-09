@@ -13,6 +13,13 @@ window.PORTAIL_MENUS = [
     ]},
     { id: 'modelisation', title: 'Modélisation 3D', icon: 'cube', page: 'presentations/modelisation.html', url: 'https://modelisation-3d.techno-melh.fr/' }
   ]},
+  { id: 'ia', title: 'IA', icon: 'ai', page: 'presentations/ia.html', children: [
+    { id: 'chatbot-melh', title: 'Chatbot des Loges', icon: 'chat', page: 'presentations/chatbot-melh.html', url: 'https://techno-melh-xyz.github.io/chatbot-melh/' },
+    { id: 'simulateur-llm', title: 'Comparateur de modèles LLM', icon: 'compare', page: 'presentations/simulateur-llm.html', url: 'https://techno-melh-xyz.github.io/simulateur-llm/' },
+    { id: 'tokeniseur', title: 'Comparateur de Tokeniseur', icon: 'tokens', page: 'presentations/tokeniseur.html', url: 'https://techno-melh-xyz.github.io/tokeniseur/' },
+    { id: 'analyseur-sentiments', title: 'Analyseur de sentiments', icon: 'sentiment', page: 'presentations/analyseur-sentiments.html', url: 'https://techno-melh-xyz.github.io/analyseur-sentiments/' },
+    { id: 'classification-images', title: 'Classificateur de photos', icon: 'photo', page: 'presentations/classification-images.html', url: 'https://techno-melh-xyz.github.io/classification-images/' }
+  ]},
   { id: 'arts', title: 'Arts', icon: 'palette', page: 'presentations/arts.html', children: [
     // Ajouter ici la propriété url lorsque l’adresse de Pixel art sera connue.
     { id: 'pixel-art', title: 'Pixel art', icon: 'pixels', page: 'presentations/pixel-art.html' }

@@ -1,5 +1,11 @@
 'use strict';
 const icons = {
+ ai:'<rect x="4" y="6" width="16" height="14" rx="3"/><path d="M12 3v3M2 12h2m16 0h2M9 16h6"/><circle cx="9" cy="11" r="1"/><circle cx="15" cy="11" r="1"/>',
+ chat:'<path d="M21 11a8 8 0 0 1-8 8H5l1-4a8 8 0 1 1 15-4Z"/><path d="M8 10h8m-8 4h5"/>',
+ compare:'<rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/><path d="M5 9h3m8 0h3M5 13h3m8 0h3"/>',
+ tokens:'<rect x="3" y="4" width="8" height="6" rx="1"/><rect x="13" y="4" width="8" height="6" rx="1"/><rect x="3" y="14" width="5" height="6" rx="1"/><rect x="10" y="14" width="11" height="6" rx="1"/>',
+ sentiment:'<circle cx="12" cy="12" r="9"/><path d="M8 10h.01M16 10h.01M8 14q4 5 8 0"/>',
+ photo:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m3 17 6-5 4 4 3-3 5 5"/>',
  palette:'<path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 1.4-3.4 1.5 1.5 0 0 1 1.1-2.6h2a3 3 0 0 0 3-3c0-5-4-9-9-9Z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="11" cy="6.8" r=".8"/><circle cx="16" cy="8" r=".8"/><circle cx="7.5" cy="15" r=".8"/>',
  pixels:'<rect x="3" y="3" width="5" height="5"/><rect x="9.5" y="3" width="5" height="5" fill="currentColor"/><rect x="16" y="3" width="5" height="5"/><rect x="3" y="9.5" width="5" height="5" fill="currentColor"/><rect x="9.5" y="9.5" width="5" height="5"/><rect x="16" y="9.5" width="5" height="5" fill="currentColor"/><rect x="3" y="16" width="5" height="5"/><rect x="9.5" y="16" width="5" height="5" fill="currentColor"/><rect x="16" y="16" width="5" height="5"/>',
  languages:'<path d="M3 5h12M9 3v2m4 0c-1 6-4 9-9 12m2-8c2 4 5 6 8 8m1 4 4-10 4 10m-7-3h6"/>',
