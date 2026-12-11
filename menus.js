@@ -25,5 +25,7 @@ window.PORTAIL_MENUS = [
     { id: 'pixel-art', title: 'Pixel art', icon: 'pixels', page: 'presentations/pixel-art.html' }
   ]},
   { id: 'eleves', title: 'Élèves', icon: 'students', page: 'presentations/eleves.html', children: [] },
-  { id: 'divers', title: 'Divers', icon: 'grid', page: 'presentations/divers.html', children: [] }
+  { id: 'divers', title: 'Divers', icon: 'grid', page: 'presentations/divers.html', children: [
+    { id: 'gestion-classe', title: 'Gestion de classe', icon: 'students', page: 'presentations/gestion-classe.html', url: 'https://techno-melh-xyz.github.io/gestion-classe/' }
+  ]}
 ];
