@@ -9,7 +9,8 @@ window.PORTAIL_MENUS = [
   { id: 'technologie', title: 'Technologie et sciences', icon: 'science', page: 'presentations/technologie.html', children: [
     { id: 'vectorisation', title: 'Vectorisation images', icon: 'vector', page: 'presentations/vectorisation.html', url: 'https://vectorisation.techno-melh.xyz/' },
     { id: 'fablab', title: 'Créations Fablab', icon: 'tools', page: 'presentations/fablab.html', children: [
-      { id: 'photophores', title: 'Photophores', icon: 'lantern', page: 'presentations/photophores.html', url: 'https://techno-melh-xyz.github.io/photophore/' }
+      { id: 'photophores', title: 'Photophores', icon: 'lantern', page: 'presentations/photophores.html', url: 'https://techno-melh-xyz.github.io/photophore/' },
+      { id: 'boites-rangement', title: 'Boites de rangement', icon: 'cube', page: 'presentations/boites-rangement.html', url: 'https://techno-melh-xyz.github.io/boites-rangement/' }
     ]},
     { id: 'modelisation', title: 'Modélisation 3D', icon: 'cube', page: 'presentations/modelisation.html', url: 'https://modelisation-3d.techno-melh.fr/' }
   ]},
